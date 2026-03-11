@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Katori Shoten Co., Ltd.</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #ffffff;
+    --dark: #000000;
+    --accent: #000000;
+    --border: #cccccc;
+    --muted: #555555;
+    --red: #cc0000;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Akzidenz-Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    padding: 60px 20px 80px;
+  }
+  .page-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  /* Header */
+  .page-header {
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .page-header h1 {
+    font-family: 'Akzidenz-Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 52px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .page-header p {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  /* Step indicator */
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    position: relative;
+  }
+  .step.active .step-dot {
+    background: var(--accent);
+  }
+  .step-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .step.active .step-label {
+    color: var(--accent);
+  }
+  .step-line {
+    width: 80px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 18px;
+  }
+  /* Info box */
+  .info-box {
+    border: 1px solid var(--border);
+    padding: 20px 28px;
+    text-align: center;
+    margin-bottom: 36px;
+    background: white;
+  }
+  .info-box p {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 2;
+  }
+  /* Description */
+  .form-desc {
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  /* Form fields */
+  .field {
+    margin-bottom: 28px;
+  }
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .required {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 12px 14px;
+    font-family: 'Akzidenz-Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8479' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  ::placeholder { color: #bbb8b2; font-size: 12px; }
+  /* Privacy */
+  .privacy-box {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 20px 24px;
+    margin: 36px 0 24px;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .privacy-box p + p { margin-top: 10px; }
+  .privacy-box strong { color: var(--dark); font-weight: 500; }
+  /* Checkbox */
+  .checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .checkbox-wrap input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border);
+    appearance: none;
+    -webkit-appearance: none;
+    background: white;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    padding: 0;
+  }
+  .checkbox-wrap input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 3.5l3 3 5-5' stroke='white' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  /* Submit button */
+  .btn-confirm {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Akzidenz-Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .btn-confirm:hover {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-sub {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    display: block;
+    text-align: center;
+    margin-top: 4px;
+  }
+  /* Access section */
+  .access-section {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .access-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .access-header h2 {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--dark);
+    text-transform: uppercase;
+  }
+  .access-header p {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .access-info {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px 24px;
+    margin-bottom: 32px;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    line-height: 2;
+  }
+  .access-info dt {
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .access-info dd {
+    color: var(--muted);
+  }
+  .access-info dd a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .access-info dd a:hover {
+    text-decoration: underline;
+  }
+  .map-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    filter: grayscale(100%);
+    -webkit-filter: grayscale(100%);
+  }
+  .access-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    line-height: 1.8;
+  }
+  /* Footer */
+  footer {
+    width: 100%;
+    background: #ffffff;
+    padding: 48px 60px 36px;
+    font-family: 'Akzidenz-Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #000;
+    margin-top: 40px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 550px; margin: 0 auto; }
+  .footer-company-name {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-info {
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.04em;
+    color: #111;
+  }
+  .footer-info a { color: #000; text-decoration: none; }
+  .footer-info a:hover { text-decoration: underline; }
+  .footer-bottom {
+    max-width: 550px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #ccc;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: #444;
+  }
+  @media (max-width: 640px) {
+    footer { padding: 36px 24px 28px; }
+    .access-info {
+      grid-template-columns: 1fr;
+      gap: 2px 0;
+    }
+    .access-info dt {
+      margin-top: 8px;
+    }
+    .map-container iframe {
+      height: 280px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>CONTACT</h1>
+    <p>INQUIRY FORM</p>
+  </div>
+  <!-- Step indicator -->
+  <div class="steps">
+    <div class="step active">
+      <div class="step-dot"></div>
+      <div class="step-label">Input</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-label">Confirm</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-label">Complete</div>
+    </div>
+  </div>
+  <p class="form-desc">
+    Please fill in the required fields below and click the "Proceed to Confirm" button.<br>
+    Please note that depending on the content, it may take some time for us to respond.
+  </p>
+  <!-- Form -->
+  <form>
+    <div class="field">
+      <div class="field-label">Inquiry Type <span class="required">* Required</span></div>
+      <select>
+        <option value="" disabled selected>— Please select —</option>
+        <option>Product Inquiry</option>
+        <option>Sample Request</option>
+        <option>Price Inquiry</option>
+        <option>Order Inquiry</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="field-label">Full Name (Kanji / Print) <span class="required">* Required</span></div>
+      <div class="field-row">
+        <input type="text" placeholder="Last Name">
+        <input type="text" placeholder="First Name">
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-label">Full Name (Phonetic)</div>
+      <div class="field-row">
+        <input type="text" placeholder="Last Name">
+        <input type="text" placeholder="First Name">
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-label">Company Name</div>
+      <input type="text" placeholder="e.g. Katori Shoten Co., Ltd.">
+    </div>
+    <div class="field">
+      <div class="field-label">Email Address <span class="required">* Required</span></div>
+      <input type="email" placeholder="example@email.com">
+    </div>
+    <div class="field">
+      <div class="field-label">Confirm Email Address <span class="required">* Required</span></div>
+      <input type="email" placeholder="Re-enter your email address">
+    </div>
+    <div class="field">
+      <div class="field-label">Message / Inquiry Details <span class="required">* Required</span> <span style="font-size:10px;color:var(--muted)">(Max 300 characters)</span></div>
+      <textarea placeholder="Please describe your inquiry in detail."></textarea>
+    </div>
+    <button type="submit" class="btn-confirm">CONFIRM</button>
+    <span class="btn-sub">Proceed to Confirmation</span>
+  </form>
+
+  <!-- Access Section -->
+  <div class="access-section">
+    <div class="access-header">
+      <h2>ACCESS</h2>
+      <p>Office Location</p>
+    </div>
+    <dl class="access-info">
+      <dt>Company</dt>
+      <dd>Katori Shoten Co., Ltd.</dd>
+      <dt>Address</dt>
+      <dd>Katori Building 7F, 16-6 Nihonbashi Kodenmacho, Chuo-ku, Tokyo 103-0001</dd>
+      <dt>Tel</dt>
+      <dd><a href="tel:0336648701">03-3664-8701</a></dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:info@katori-tex.com">info@katori-tex.com</a></dd>
+      <dt>Station</dt>
+      <dd>3 min walk from Kodenmacho Station (Tokyo Metro Hibiya Line)</dd>
+    </dl>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.5!2d139.7785!3d35.6895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018894e0d80b7f7%3A0x87e3fe3e1d3dcf09!2z5pel5pys5qmL5bCP5Lyd6aas55S6!5e0!3m2!1sen!2sjp!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p class="access-note">
+      Approximately 3 minutes on foot from Exit 4 of Kodenmacho Station (Tokyo Metro Hibiya Line).
+    </p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-company-name">Katori Shoten Co., Ltd.</div>
+    <div class="footer-info">
+      Katori Building 7F, 16-6 Nihonbashi Kodenmacho, Tokyo<br>
+      tel. 03-3664-8701<br>
+      <a href="mailto:info@katori-tex.com">info@katori-tex.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; Katori Shoten All Rights Reserved.
+  </div>
+</footer>
+</body>
+</html>
